@@ -127,3 +127,31 @@ export const validateLoginData = (data) => {
     errors,
   };
 };
+
+const EDITABLE_PROFILE_FIELDS = [
+  "firstName",
+  "lastName",
+  "profileImage",
+  "about",
+  "gender",
+  "age",
+  "location",
+  "skills",
+];
+
+export const validateProfileUpdateData = (data) => {
+  const fields = Object.keys(data ?? {});
+
+  if (fields.length === 0) {
+    return { isValid: false, errors: ["No fields provided to update"] };
+  }
+
+  const errors = fields
+    .filter((field) => !EDITABLE_PROFILE_FIELDS.includes(field))
+    .map((field) => `${field} cannot be updated`);
+
+  return {
+    isValid: errors.length === 0,
+    errors,
+  };
+};

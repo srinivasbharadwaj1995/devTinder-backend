@@ -4,7 +4,6 @@ export const authMiddleware = (req, res, next) => {
   try {
     // Get token from cookies
     const token = req.cookies.token;
-    console.log("token", token)
     if (!token) {
       return res.status(401).json({
         success: false,
@@ -17,7 +16,6 @@ export const authMiddleware = (req, res, next) => {
       token,
       process.env.JWT_SECRET
     );
-    console.log("dec", decoded)
     // Attach user ID to request object
     req.user = decoded;
     next();
