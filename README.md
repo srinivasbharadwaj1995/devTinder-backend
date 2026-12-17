@@ -1,8 +1,10 @@
 # DevTinder Backend
 
+[![CI](https://github.com/srinivasbharadwaj1995/devTinder-backend/actions/workflows/ci.yml/badge.svg)](https://github.com/srinivasbharadwaj1995/devTinder-backend/actions/workflows/ci.yml)
+
 REST API for DevTinder, a "Tinder for developers" where developers create a profile, discover other developers and connect with them.
 
-**Status:** in active development. The core API is complete; automated tests and deployment are next.
+**Status:** in active development. The core API is complete and tested; deployment is next.
 
 ## Tech stack
 
@@ -13,6 +15,8 @@ REST API for DevTinder, a "Tinder for developers" where developers create a prof
 | Database | MongoDB Atlas with Mongoose |
 | Authentication | JSON Web Tokens in HTTP-only cookies |
 | Password hashing | bcrypt |
+| Testing | Node.js test runner with an in-memory MongoDB |
+| CI | GitHub Actions |
 
 ## Features
 
@@ -127,6 +131,14 @@ npm run dev
 
 The API runs at `http://localhost:3000`. It accepts browser requests from a frontend at `http://localhost:5173`; change the CORS origin in `src/app.js` if yours runs elsewhere.
 
+## Tests
+
+```bash
+npm test
+```
+
+The tests call the real API against a temporary in-memory MongoDB, so they never touch your own database. The first run downloads MongoDB. GitHub Actions runs them on every push to `main` and on every pull request.
+
 ## Roadmap
 
 - [x] Authentication
@@ -134,6 +146,6 @@ The API runs at `http://localhost:3000`. It accepts browser requests from a fron
 - [x] Connection requests: send, ignore, accept and reject
 - [x] Developer feed with pagination
 - [ ] Chat between connected developers
-- [ ] Automated tests
+- [x] Automated tests and CI
 - [ ] Deployment
 - [ ] Migration to TypeScript
