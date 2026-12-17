@@ -33,6 +33,7 @@ REST API for DevTinder, a "Tinder for developers" where developers create a prof
 - **Only the receiver can review a request.** The sender cannot accept their own request, and a request can only be reviewed once.
 - **Duplicate requests are blocked twice.** The API checks both directions before saving, and a unique database index stops identical requests that arrive at the same moment.
 - **Private data stays private.** The feed, requests and connections return only public profile fields, never email addresses.
+- **Rate-limited login.** Each IP address gets 10 login attempts every 15 minutes, which slows down password guessing.
 - **Server-side validation.** Input is checked on the server, with clear `400` responses for invalid data.
 
 ## How connecting works
