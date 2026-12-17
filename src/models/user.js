@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { EMAIL_REGEX } from "../utils/validation.js";
 
 const userSchema = new mongoose.Schema(
   {
@@ -22,10 +23,7 @@ const userSchema = new mongoose.Schema(
       unique: [true, "Email already exists"],
       lowercase: true,
       trim: true,
-      match: [
-        /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/,
-        "Please provide a valid email",
-      ],
+      match: [EMAIL_REGEX, "Please provide a valid email"],
     },
     password: {
       type: String,
@@ -44,6 +42,7 @@ const userSchema = new mongoose.Schema(
     },
     gender: {
       type: String,
+      lowercase: true,
       enum: {
         values: ["male", "female", "other"],
         message: "Gender must be male, female, or other",
@@ -64,9 +63,9 @@ const userSchema = new mongoose.Schema(
       default: [],
       validate: {
         validator: function (skills) {
-          return skills.length <= 10;
+          return Array.isArray(skills) && skills.length <= 10;
         },
-        message: "Cannot add more than 10 skills",
+        message: "Skills must be a list of at most 10 items",
       },
     },
   },

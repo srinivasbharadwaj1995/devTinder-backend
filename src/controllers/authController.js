@@ -77,6 +77,13 @@ export const signup = async (req, res) => {
       },
     });
   } catch (error) {
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        success: false,
+        message: "Validation failed",
+        errors: Object.values(error.errors).map((err) => err.message),
+      });
+    }
     res.status(500).json({
       success: false,
       message: "Server error during signup",

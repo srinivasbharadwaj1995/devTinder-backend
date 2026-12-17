@@ -1,8 +1,26 @@
 // Validation utility for user data
 // Never trust frontend validation - always validate on backend!
 
-export const validateSignupData = (data) => {
-  const errors = [];
+export const EMAIL_REGEX = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
+
+const getNonTextErrors = (data, fields) =>
+  fields
+    .filter((field) => data[field] != null && typeof data[field] !== "string")
+    .map((field) => `${field} must be text`);
+
+export const validateSignupData = (data = {}) => {
+  const errors = getNonTextErrors(data, [
+    "firstName",
+    "lastName",
+    "email",
+    "password",
+    "gender",
+    "location",
+    "about",
+  ]);
+  if (errors.length > 0) {
+    return { isValid: false, errors };
+  }
 
   // Check if all required fields exist
   if (!data.firstName || !data.firstName.trim()) {
@@ -43,8 +61,7 @@ export const validateSignupData = (data) => {
 
   // Validate email format
   if (data.email) {
-    const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
-    if (!emailRegex.test(data.email)) {
+    if (!EMAIL_REGEX.test(data.email)) {
       errors.push("Please provide a valid email address");
     }
   }
@@ -103,8 +120,11 @@ export const validateSignupData = (data) => {
   };
 };
 
-export const validateLoginData = (data) => {
-  const errors = [];
+export const validateLoginData = (data = {}) => {
+  const errors = getNonTextErrors(data, ["email", "password"]);
+  if (errors.length > 0) {
+    return { isValid: false, errors };
+  }
 
   if (!data.email || !data.email.trim()) {
     errors.push("Email is required");
@@ -116,8 +136,7 @@ export const validateLoginData = (data) => {
 
   // Validate email format
   if (data.email) {
-    const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
-    if (!emailRegex.test(data.email)) {
+    if (!EMAIL_REGEX.test(data.email)) {
       errors.push("Please provide a valid email address");
     }
   }
