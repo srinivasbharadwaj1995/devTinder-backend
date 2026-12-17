@@ -80,3 +80,53 @@ export const sendRequest = async (req, res) => {
     });
   }
 };
+
+export const reviewRequest = async (req, res) => {
+  try {
+    const { status, requestId } = req.params;
+
+    // 1. Is status "accepted" or "rejected"? If not, 400
+    const allowedStatuses = ["accepted", "rejected"];
+    if (!allowedStatuses.includes(status)) {
+      return res.status(400).json({
+        success: false,
+        message: `${status} is not a valid status`,
+      });
+    }
+    // 2. Is requestId a valid ObjectId? If not, 400
+    if (!mongoose.isValidObjectId(requestId)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid request id",
+      });
+    }
+    // 3. Find the request (the query above). If nothing is found, 404
+    const connectionRequest = await ConnectionRequest.findOne({
+      _id: requestId,
+      toUserId: req.user._id,
+      status: "interested",
+    });
+    if (!connectionRequest) {
+      return res.status(404).json({
+        success: false,
+        message: "Request not found",
+      });
+    }
+
+    // 4. Change the status and save
+    connectionRequest.status = status;
+    // 5. Return 200 with the updated request
+    await connectionRequest.save();
+    return res.status(200).json({
+      success: true,
+      message: `Request ${status} successfully`,
+      data: connectionRequest,
+    });
+  } catch (error) {    
+    res.status(500).json({
+      success: false,
+      message: "Server error during reviewing request",
+      error: error.message,
+    });
+  }
+};
