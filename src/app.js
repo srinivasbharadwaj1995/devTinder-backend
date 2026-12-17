@@ -4,6 +4,7 @@ import cookieParser from "cookie-parser";
 import dotenv from "dotenv";
 import authRouter from "./routes/auth.js";
 import userRouter from "./routes/user.js";
+import requestRouter from "./routes/request.js";
 
 dotenv.config();
 
@@ -23,6 +24,7 @@ app.use(cookieParser());
 // Routes
 app.use("/auth", authRouter);
 app.use("/user", userRouter)
+app.use("/request", requestRouter);
 
 // Test Route
 app.get("/", (req, res) => {
